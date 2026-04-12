@@ -3,34 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>Event Registration Form</title>
+    <style>
+        .error { color: red; font-size: 14px; }
+    </style>
 </head>
 <body>
     <h1>Event Registration Form</h1>
     <!--form fields-->
     <form id="registartionForm">
-        <label>Full Name:</label>
+        <label>Full Name:</label><br>
         <input type="text" id="fullName" name="fullName">
+        <p class="error" id="nameError"></p>
 
         <label>Email:</label>
-        <input type="email" id="email" name="email">
+        <input type="email" id="emailError" name="email">
+        <p class="error" id="emailError"></p>
 
         <label>Age:</label>
         <input select="number" id="age" name="age">
-        <select age="number" id="age" name="age">
+        <p class="error" id="ageError"></p>
 
         <label>Event Type:</label>
         <select id="eventType" name="eventType">
             <option value="">-- Select Event --</option>
             <option value="workshop">Workshop</option>
             <option value="seminar">Seminar</option>
-        </select>
+        </select><br><br>
 
         <label>Session:</label>
         <select id="session" name="session">
-        <option value="">Select Session</option>
-        <option value="JavaScript">JavaScript Basics</option>
-        <option value="CSS">CSS Flexbox</option>
-        </select>
+            <option value="">Select Session</option>
+        </select><br><br>
 
         <button type="submit">Register</button>
 
@@ -102,7 +105,7 @@
 
             let age = document.getElementById('age').value;
             if (age == '' || isNaN(age)) {
-                document.getElementById('emailError').textContent = 'Enter a valid email';
+                document.getElementById('eageError').textContent = 'Age must be a number';
                 isValid = false;
 
               }
