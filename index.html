@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration Form</title>
+</head>
+<body>
+    <h1>Event Registration Form</h1>
+    <!--form fields-->
+    <form id="registartionForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" name="fullName">
+
+        <label>Email:</label>
+        <input type="email" id="email" name="email">
+
+        <label>Age:</label>
+        <input select="number" id="age" name="age">
+        <select age="number" id="age" name="age">
+
+        <label>Event Type:</label>
+        <select id="eventType" name="eventType">
+            <option value="">-- Select Event --</option>
+            <option value="workshop">Workshop</option>
+            <option value="seminar">Seminar</option>
+        </select>
+
+        <label>Session:</label>
+        <select id="session" name="session">
+        <option value="">Select Session</option>
+        <option value="JavaScript">JavaScript Basics</option>
+        <option value="CSS">CSS Flexbox</option>
+        </select>
+
+        <button type="submit">Register</button>
+
+
+    </form>
+
+        <script>
+            const eventType = document.getElementById('eventType');
+            const session = document.getElementById('session');
+            const form = document.getElementById('registrationForm');
+
+            eventType.addEventListener('change', function() {
+                let selected = eventType.value;
+                
+                session.innerHTML = '';
+
+                let defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Select Session --';
+                session.appendChild(defaultOption);
+
+
+                if (selected == 'workshop') {
+                    let option1 = document.createElement('option');
+                    option1.value = 'javascript';
+                    option1.textContent = 'JavaScript Basics';
+                    session.appendChild(option1);
+                
+                    let option2 = document.createElement('option');
+                    option2.value = 'css';
+                    option2.textContent = 'CSS Flexbox';
+                    session.appendChild(option2);
+
+                } else if (selected == 'seminar') {
+                    let option1 = document.createElement('option');
+                    option1.value = 'ai';
+                    option1.textContent = 'AI Trends';
+                    session.appendChild(option1);
+                
+                    let option2 = document.createElement('option');
+                    option2.value = 'webdev';
+                    option2.textContent = 'Web Development';
+                    session.appendChild(option2);
+                 }
+
+                });
+        
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('ageError').textContent = '';
+
+            let isValid = true;
+
+            let name = document.getElementById('fullName').value.trim();
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Name is required';
+                isValid = false;
+            }
+
+            let email = document.getElementById('email').value.trim();
+            if (!email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Enter a valid email';
+                isValid = false;
+            }
+
+            let age = document.getElementById('age').value;
+            if (age == '' || isNaN(age)) {
+                document.getElementById('emailError').textContent = 'Enter a valid email';
+                isValid = false;
+
+              }
+
+             if (isValid) {
+                alert('Registration successful');
+             }
+         });
+        
+    </script>
+
+
+
+</body>
+</html>
